@@ -48,7 +48,7 @@ npm run build     # 型チェック + 本番ビルド(web/dist)
 
 ## Deploy
 
-GitHub Actions（[build.yml](.github/workflows/build.yml)）が `main` への push でテスト＋ビルドし、`web/dist` を artifact 化します。GitHub Pages で公開する場合はリポジトリ変数 `BASE_PATH=/リポジトリ名/` を設定し、workflow 内の Pages デプロイジョブを有効化します（サブパス公開対応済み）。
+GitHub Actions（[build.yml](.github/workflows/build.yml)）が `main` への push でテスト＋ビルドし、GitHub Pages へデプロイします。公開先は <https://torifo.github.io/transit-japan-3d/> です。サブパスで配信するため、リポジトリ変数 `BASE_PATH=/transit-japan-3d/` を設定しています（別のリポジトリ名・パスで公開する場合はこの変数を合わせます）。
 
 ## データ出典
 
