@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fetchKsj, KSJ_URLS } from "../sources/ksj";
+import { closedAfterSource } from "./closures";
 import { findFile, mapshaper, OUT_DIR, ROOT } from "./util";
 
 // 国土数値情報 N05-24 鉄道時系列(1950年以降)
@@ -19,7 +20,7 @@ function slim(fc: GeoJSON.FeatureCollection, isStation: boolean) {
       n: p.N05_002 ?? null,
       op: p.N05_003 ?? null,
       from: int(p.N05_005b),
-      to: int(p.N05_005e),
+      to: int(p.N05_005e) ?? closedAfterSource(p.N05_002, p.N05_003),
       mode: "rail",
     };
   }
