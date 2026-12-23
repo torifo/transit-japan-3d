@@ -60,3 +60,11 @@ GitHub Actions（[build.yml](.github/workflows/build.yml)）が `main` への pu
 - 索道: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
 
 非商用の公開を目的としたプロジェクトです。データの再利用時は各出典元のライセンスに従ってください。
+
+## ライセンス
+
+© 2026 torifo. All rights reserved.
+
+無断での利用・改変・再配布はできません。
+
+地図・交通のデータは、上の「データ出典」それぞれの利用条件に従います。
