@@ -14,13 +14,14 @@ APIキー不要で動く範囲: 全パイプライン+Web本体+transit.ls8h.com
 
 ```bash
 npm install            # ルートで1回(workspaces: web, pipeline)
-npm run pipeline       # データ生成(初回必須、下記参照)
+npm run pipeline       # 鉄道データだけを再生成(任意。生成済みデータは同梱、ほかのデータは下記の個別コマンド)
 npm run dev            # Webアプリ http://localhost:5173 (このリポジトリの検証では --port 5183)
 ```
 
 ## データパイプライン
 
 すべて冪等・キャッシュ付き(data/raw/)。再実行で最新データに更新される。
+`npm run pipeline` が実行するのは rail.ts だけ。ほかは下のコマンドを個別に実行する。
 
 | コマンド | 生成物 | 所要目安 |
 |---|---|---|
@@ -31,6 +32,7 @@ npm run dev            # Webアプリ http://localhost:5173 (このリポジト�
 | `npx tsx pipeline/src/build/ropeway.ts` | 索道(OSM Overpass) | 1〜3分 |
 | `npx tsx pipeline/src/build/bus.ts` | バス停・路線(GTFS-JP 537フィード) | 初回15〜30分/以後3分 |
 | `npx tsx pipeline/src/build/timetable.ts` | 車両アニメ用時刻表(79,518便) | 初回15〜30分/以後5分 |
+| `npx tsx pipeline/src/build/timetable-approx.ts` | 航路・国内空路の近似ダイヤ(ferry.ts・air.ts・timetable.ts の後に実行) | - |
 
 `--limit N` でフィード数を絞ったスモーク実行が可能(bus/timetable)。
 

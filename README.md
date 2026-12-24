@@ -29,15 +29,15 @@ npm install       # ルートで1回(workspaces: web, pipeline)
 npm run dev       # → http://localhost:5173
 ```
 
-生成済みデータはリポジトリに同梱しています。最新化する場合のみパイプラインを実行します。
+生成済みデータはリポジトリに同梱しています。鉄道のデータを最新化する場合のみ `npm run pipeline` を実行します。
 
 ```bash
-npm run pipeline  # データ再生成(初回30分程度、以後キャッシュで短縮)
+npm run pipeline  # 鉄道(路線・駅)のデータだけを再生成
 npm test          # pipelineのテスト
 npm run build     # 型チェック + 本番ビルド(web/dist)
 ```
 
-ちゅうバス等、gtfs-data.jp に無い事業者の追加取り込み手順は [docs/SETUP.md](docs/SETUP.md) を参照。
+鉄道の時系列・バス・航路・空路・索道・時刻表は、それぞれ個別のコマンドで再生成します。コマンドの一覧と、ちゅうバス等、gtfs-data.jp に無い事業者の追加取り込み手順は [docs/SETUP.md](docs/SETUP.md) を参照。
 
 ## 構成
 
