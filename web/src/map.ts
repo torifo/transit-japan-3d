@@ -22,7 +22,7 @@ export function createMap(container: HTMLElement): Promise<MapShell> {
           tileSize: 256,
           maxzoom: 18,
           attribution:
-            "<a href='https://maps.gsi.go.jp/development/ichiran.html'>地理院タイル</a>を加工して作成 / 「国土数値情報(N02・N09・S10b・C28)」(国土交通省)をもとに加工して作成 / 索道: © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors (ODbL)",
+            "<a href='https://maps.gsi.go.jp/development/ichiran.html'>地理院タイル</a>を加工して作成 / 「国土数値情報(N02・N05・N09・S10b・C28)」(国土交通省)をもとに加工して作成 / バス: <a href='https://gtfs-data.jp/'>GTFSデータリポジトリ</a>の各事業者のデータ(CC BY 4.0 など)を加工して作成 / 索道: © <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors (ODbL)",
         },
       },
       layers: [

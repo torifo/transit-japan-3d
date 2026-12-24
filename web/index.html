@@ -117,6 +117,12 @@
       }
       #era-slider { flex: 1; accent-color: var(--bp-cyan); margin: 0; }
       #era .tick { font-size: 9px; color: var(--bp-muted); }
+      /* 出典が年代スライダーに隠れないよう、広い画面では右の余白に収め、狭い画面では上に出す */
+      #map .maplibregl-ctrl-attrib { max-width: calc(50vw - 290px); }
+      @media (max-width: 1200px) {
+        #map .maplibregl-ctrl-bottom-right { bottom: calc(max(28px, env(safe-area-inset-bottom)) + 44px); }
+        #map .maplibregl-ctrl-attrib { max-width: none; }
+      }
 
       #search {
         position: absolute; top: max(10px, env(safe-area-inset-top)); right: 52px; z-index: 10;
